@@ -1,17 +1,28 @@
-# Ticket Triage
+# Ticket Triage AI
 
-A browser-based machine learning demo that routes support tickets to Billing, Account, Technical, or Feature Request. It shows the words that contributed to the recommendation and sends uncertain tickets to manual review.
+An explainable support ticket router built with Next.js App Router, React, and TypeScript. The browser classifies English tickets as Billing, Account, Technical, or Feature Request. Uncertain inputs go to manual review.
 
 ## Run locally
 
-Open `index.html` in a browser. Try one of the examples or enter your own English support ticket. No packages, credentials, or server are required.
+Use Node.js 22 or newer.
 
-## How it works
+```sh
+npm ci
+npm run dev
+```
 
-The JavaScript classifier fits a multinomial Naive Bayes model with Laplace smoothing on 32 synthetic examples. It uses distinct in-vocabulary words from each submitted ticket and ranks four routes with equal class priors. The explanation compares word likelihoods for the highest-scoring and second-highest-scoring routes. Scores are relative model scores and have not been calibrated against real tickets.
+Open http://localhost:3000. Use an example button or enter a ticket and select **Analyze ticket**.
 
-The demo runs in the browser and does not send ticket text to a server. Its small training set makes it suitable for a portfolio demonstration. Production use would require representative labeled data, held-out evaluation, and review threshold calibration.
+## Build and deploy
 
-## Publish
+```sh
+npm run build
+```
 
-Add `index.html` and this README to a repository. GitHub Pages can serve the app directly from the branch root.
+Deploy the generated `out/` directory to a static host. For a GitHub Pages project site under `/ticket-triage-ai`, set `NEXT_PUBLIC_BASE_PATH=/ticket-triage-ai` at build time.
+
+## Model
+
+The browser trains a Laplace-smoothed Naive Bayes model on 32 synthetic tickets. The UI shows relative model scores and the terms that favor the first route over the runner-up. These scores are uncalibrated. A production deployment would need representative training data and held-out evaluation. The demo sends no ticket text to a server.
+
+The original browser-only demo is retained in `index.html`.
